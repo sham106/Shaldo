@@ -20,7 +20,6 @@ const HealthcareTendersPage = lazy(
 const CorporatePage = lazy(() => import('@/src/pages/CorporatePage'));
 const ImmigrationPage = lazy(() => import('@/src/pages/ImmigrationPage'));
 const AboutPage = lazy(() => import('@/src/pages/AboutPage'));
-const InsightsPage = lazy(() => import('@/src/pages/InsightsPage'));
 const ContactPage = lazy(() => import('@/src/pages/ContactPage'));
 const NotFoundPage = lazy(() => import('@/src/pages/NotFoundPage'));
 
@@ -61,7 +60,6 @@ export default function App() {
                   <Route path="/corporate" element={<CorporatePage />} />
                   <Route path="/immigration" element={<ImmigrationPage />} />
                   <Route path="/about" element={<AboutPage />} />
-                  <Route path="/insights" element={<InsightsPage />} />
                   <Route path="/contact" element={<ContactPage />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Routes>

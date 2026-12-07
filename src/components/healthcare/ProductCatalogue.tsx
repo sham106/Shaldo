@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Check, Plus, Search } from 'lucide-react';
+import { Check, FlaskConical, Plus, Search, Stethoscope, Syringe } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import {
+  CUSTOM_SOURCING_NOTE,
   HEALTHCARE_PRODUCTS,
   PRODUCT_CATEGORIES,
   type HealthcareProduct,
@@ -11,6 +12,18 @@ import {
 import { useRfqStore } from '@/src/store/useRfqStore';
 
 type CategoryFilter = 'All' | ProductCategory;
+
+const CATEGORY_ICON = {
+  Consumables: Syringe,
+  Equipment: Stethoscope,
+  Laboratory: FlaskConical,
+} as const;
+
+const CATEGORY_LABEL: Record<ProductCategory, { en: string; fr: string }> = {
+  Consumables: { en: 'Medical Consumables', fr: 'Consommables médicaux' },
+  Equipment: { en: 'Hospital Equipment', fr: 'Équipements hospitaliers' },
+  Laboratory: { en: 'Laboratory Items', fr: 'Articles de laboratoire' },
+};
 
 function resolveInitialCategory(param: string | null): CategoryFilter {
   if (
@@ -57,11 +70,7 @@ export function ProductCatalogue() {
 
       return (
         item.name.en.toLowerCase().includes(q) ||
-        item.name.fr.toLowerCase().includes(q) ||
-        item.sku.toLowerCase().includes(q) ||
-        item.shortSpec.en.toLowerCase().includes(q) ||
-        item.description.en.toLowerCase().includes(q) ||
-        item.description.fr.toLowerCase().includes(q)
+        item.name.fr.toLowerCase().includes(q)
       );
     });
   }, [category, query]);
@@ -70,7 +79,6 @@ export function ProductCatalogue() {
     addItem(
       {
         id: product.id,
-        sku: product.sku,
         name: product.name[lang],
         category: product.category,
       },
@@ -125,13 +133,13 @@ export function ProductCatalogue() {
             onChange={(e) => setQuery(e.target.value)}
             aria-label={
               lang === 'fr'
-                ? 'Rechercher un produit ou SKU'
-                : 'Search products or SKU'
+                ? 'Rechercher un produit'
+                : 'Search products'
             }
             placeholder={
               lang === 'fr'
-                ? 'Rechercher (gants, centrifugeuse, SKU...)'
-                : 'Search (gloves, autoclave, SKU...)'
+                ? 'Rechercher (gants, pipettes...)'
+                : 'Search (gloves, pipettes...)'
             }
             className="min-h-[42px] w-full rounded-md border border-hairline bg-canvas py-2 pl-9 pr-3 text-sm text-ink placeholder:text-ink-subtle focus:border-healthcare focus:outline-none"
           />
@@ -142,11 +150,8 @@ export function ProductCatalogue() {
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted">
         <p className="tabular-nums">
           {filteredProducts.length}{' '}
-          {lang === 'fr' ? 'référence(s) affichée(s)' : 'catalogue item(s) shown'}{' '}
-          ·{' '}
-          {lang === 'fr'
-            ? 'Tarification B2B sur devis uniquement'
-            : 'B2B quotation only — no online pricing'}
+          {lang === 'fr' ? 'produit(s) affiché(s)' : 'item(s) shown'} ·{' '}
+          {CUSTOM_SOURCING_NOTE[lang]}
         </p>
         {basketItems.length > 0 && (
           <button
@@ -186,85 +191,62 @@ export function ProductCatalogue() {
             const inBasket = basketItems.find((item) => item.id === product.id);
             const isJustAdded = justAddedId === product.id;
 
+            const Icon = CATEGORY_ICON[product.category];
+
             return (
               <article
                 key={product.id}
-                className="flex flex-col justify-between rounded-xl border border-hairline bg-surface p-6"
+                className="flex flex-col justify-between rounded-xl border border-hairline bg-surface p-6 transition-shadow hover:shadow-md"
               >
-                <div>
-                  <p className="text-xs font-medium text-ink-muted tabular-nums">
-                    <span className="font-semibold text-healthcare">
-                      {product.sku}
-                    </span>{' '}
-                    · {product.category} · {product.standards.join(' / ')}
-                  </p>
-
-                  <h3 className="mt-2.5 font-serif text-2xl font-semibold leading-snug text-navy">
-                    {product.name[lang]}
-                  </h3>
-
-                  <p className="mt-1.5 text-xs font-semibold text-ink-muted">
-                    {product.shortSpec[lang]}
-                  </p>
-
-                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                    {product.description[lang]}
-                  </p>
+                <div className="flex items-start gap-4">
+                  <span
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-healthcare-tint text-healthcare"
+                    aria-hidden="true"
+                  >
+                    <Icon className="h-6 w-6" />
+                  </span>
+                  <div>
+                    <p className="text-sm font-medium text-healthcare">
+                      {CATEGORY_LABEL[product.category][lang]}
+                    </p>
+                    <h3 className="mt-1 font-serif text-2xl font-semibold leading-snug text-navy">
+                      {product.name[lang]}
+                    </h3>
+                  </div>
                 </div>
 
-                <div className="mt-6 space-y-4 border-t border-hairline pt-4">
-                  <div className="space-y-1 text-xs text-ink-subtle">
-                    <p>
-                      <span className="font-semibold text-ink-muted">
-                        {lang === 'fr' ? 'Conditionnement :' : 'Packaging:'}
-                      </span>{' '}
-                      {product.packagingUnit[lang]}
-                    </p>
-                    <p>
-                      <span className="font-semibold text-ink-muted">
-                        {lang === 'fr' ? 'Conservation :' : 'Storage:'}
-                      </span>{' '}
-                      {product.storageNote[lang]}
-                    </p>
-                  </div>
+                <div className="mt-6 flex items-center justify-between gap-2 border-t border-hairline pt-4">
+                  <button
+                    type="button"
+                    onClick={() => handleAddToQuote(product)}
+                    className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
+                      isJustAdded
+                        ? 'bg-navy text-white'
+                        : 'bg-healthcare text-white hover:bg-healthcare-dark'
+                    }`}
+                  >
+                    {isJustAdded ? (
+                      <>
+                        <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>{lang === 'fr' ? 'Ajouté au devis' : 'Added to quote'}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>{lang === 'fr' ? 'Ajouter au devis' : 'Add to quote'}</span>
+                      </>
+                    )}
+                  </button>
 
-                  <div className="flex items-center justify-between gap-2">
+                  {inBasket && (
                     <button
                       type="button"
-                      onClick={() => handleAddToQuote(product)}
-                      className={`inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
-                        isJustAdded
-                          ? 'bg-navy text-white'
-                          : 'bg-healthcare text-white hover:bg-healthcare-dark'
-                      }`}
+                      onClick={openDrawer}
+                      className="inline-flex min-h-[42px] items-center rounded-md border border-healthcare/40 bg-healthcare-tint px-3 py-2 text-sm font-semibold text-healthcare hover:bg-healthcare hover:text-white tabular-nums"
                     >
-                      {isJustAdded ? (
-                        <>
-                          <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
-                          <span>
-                            {lang === 'fr' ? 'Ajouté au devis' : 'Added to quote'}
-                          </span>
-                        </>
-                      ) : (
-                        <>
-                          <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
-                          <span>
-                            {lang === 'fr' ? 'Ajouter au devis' : 'Add to quote'}
-                          </span>
-                        </>
-                      )}
+                      {inBasket.quantity} {lang === 'fr' ? 'en devis' : 'in RFQ'}
                     </button>
-
-                    {inBasket && (
-                      <button
-                        type="button"
-                        onClick={openDrawer}
-                        className="inline-flex min-h-[42px] items-center rounded-md border border-healthcare/40 bg-healthcare-tint px-3 py-2 text-xs font-semibold text-healthcare hover:bg-healthcare hover:text-white tabular-nums"
-                      >
-                        {inBasket.quantity} {lang === 'fr' ? 'en devis' : 'in RFQ'}
-                      </button>
-                    )}
-                  </div>
+                  )}
                 </div>
               </article>
             );

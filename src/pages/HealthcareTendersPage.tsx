@@ -1,11 +1,9 @@
-import { Download } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SeoHead } from '@/src/components/ui/SeoHead';
 import { HealthcareSubNav } from '@/src/components/healthcare/HealthcareSubNav';
 import { CertificationStrip } from '@/src/components/healthcare/CertificationStrip';
 import { TenderEnquiryForm } from '@/src/components/healthcare/TenderEnquiryForm';
 import { RfqDrawer } from '@/src/components/healthcare/RfqDrawer';
-import { downloadCapabilityStatementPdf } from '@/src/lib/capabilityStatement';
 
 export default function HealthcareTendersPage() {
   const { t, i18n } = useTranslation();
@@ -31,28 +29,8 @@ export default function HealthcareTendersPage() {
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
               {lang === 'fr'
-                ? 'Shaldo Santé accompagne les hôpitaux publics, cliniques privées et réseaux de santé régionaux avec une documentation technique complète et des délais maîtrisés.'
-                : 'Shaldo Healthcare partners with public hospitals, private clinics, and regional healthcare providers through standardized tender documentation and dependable supply.'}
-            </p>
-          </div>
-
-          <div className="lg:col-span-4 lg:text-right">
-            <button
-              type="button"
-              onClick={downloadCapabilityStatementPdf}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-navy bg-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-deep"
-            >
-              <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>
-                {lang === 'fr'
-                  ? 'Télécharger la Fiche Capacités (PDF)'
-                  : 'Download Capability Statement (PDF)'}
-              </span>
-            </button>
-            <p className="mt-2 text-xs text-ink-subtle">
-              {lang === 'fr'
-                ? 'Document PDF récapitulatif (modèle indicatif)'
-                : 'Client-side capability summary PDF (placeholder)'}
+                ? 'Prise en charge de contrats de grande envergure et de partenaires commerciaux.'
+                : 'Servicing large-scale contracts and business partners.'}
             </p>
           </div>
         </div>
@@ -66,28 +44,12 @@ export default function HealthcareTendersPage() {
             </h2>
             <p className="text-sm leading-relaxed text-ink-muted">
               {lang === 'fr'
-                ? 'Partagez votre référence d’appel d’offres, la date limite de soumission et les catégories concernées pour recevoir nos spécifications et disponibilités.'
-                : 'Provide your tender reference, submission deadline, and product lot scope to coordinate manufacturer documentation and commercial proposals.'}
+                ? 'Décrivez votre besoin et nous reviendrons vers vous.'
+                : 'Tell us about your requirement and we will get back to you.'}
             </p>
-            <ul className="space-y-2 border-t border-hairline pt-4 text-xs leading-relaxed text-ink-muted">
-              <li>
-                —{' '}
-                {lang === 'fr'
-                  ? 'Certificats ISO 13485, CE et WHO-GMP fournis sur demande'
-                  : 'ISO 13485, CE & WHO-GMP certificates prepared per lot'}
-              </li>
-              <li>
-                —{' '}
-                {lang === 'fr'
-                  ? 'Hôpitaux publics, cliniques privées et laboratoires'
-                  : 'Public hospitals, private clinics & diagnostic centres'}
-              </li>
-              <li>
-                —{' '}
-                {lang === 'fr'
-                  ? 'Livraison Maurice & logistique régionale océan Indien'
-                  : 'Mauritius distribution & Indian Ocean regional dispatch'}
-              </li>
+            <ul className="space-y-2 border-t border-hairline pt-4 text-sm leading-relaxed text-ink-muted">
+              <li>— {lang === 'fr' ? 'Approvisionnement des hôpitaux, cliniques et prestataires publics et privés.' : 'Supplying public and private hospitals, clinics, and providers.'}</li>
+              <li>— {lang === 'fr' ? 'Approvisionnement sur mesure pour des besoins produits spécifiques.' : 'Custom sourcing for specific product requirements.'}</li>
             </ul>
           </div>
 

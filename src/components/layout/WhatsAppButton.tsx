@@ -19,9 +19,9 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t('whatsapp.ariaLabel')}
-      className={`fixed bottom-4 right-4 z-40 inline-flex h-11 items-center gap-2.5 rounded-full border bg-navy px-4 text-sm font-semibold text-white shadow-lg transition-transform duration-200 hover:-translate-y-0.5 hover:bg-navy-deep sm:bottom-6 sm:right-6 ${accentBorderClass}`}
+      className={`fixed bottom-4 right-4 z-40 inline-flex h-12 w-12 items-center justify-center gap-2.5 rounded-full border bg-navy text-sm sm:h-11 sm:w-auto sm:px-4 font-semibold text-white shadow-lg transition-transform duration-200 hover:-translate-y-0.5 hover:bg-navy-deep sm:bottom-6 sm:right-6 ${accentBorderClass}`}
     >
-      <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <MessageCircle className="h-5 w-5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
       <span className="hidden whitespace-nowrap sm:inline">
         {t('whatsapp.buttonLabel')}
       </span>

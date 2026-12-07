@@ -101,9 +101,9 @@ export function Header() {
             <img
               src={SITE_CONFIG.logos.navy}
               alt={t('common.brandAlt')}
-              width={48}
-              height={48}
-              className="h-11 w-11 object-contain sm:h-12 sm:w-12"
+              width={64}
+              height={64}
+              className="h-14 w-14 object-contain sm:h-16 sm:w-16"
             />
           </Link>
 

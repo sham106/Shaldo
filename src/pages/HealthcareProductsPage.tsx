@@ -28,8 +28,8 @@ export default function HealthcareProductsPage() {
           </h1>
           <p className="mt-4 text-base leading-relaxed text-ink-muted">
             {lang === 'fr'
-              ? 'Sélectionnez les références nécessaires à votre établissement pour constituer votre demande de devis B2B sans tarification publique. Sourcing sur mesure disponible pour vos besoins spécifiques.'
-              : 'Filter by category or search by item name or SKU, then add items to your B2B quote basket for institutional pricing and lead times. Custom sourcing is also available for specific product requirements.'}
+              ? 'Filtrez par catégorie, puis ajoutez les produits à votre demande de devis. Approvisionnement sur mesure pour des besoins produits spécifiques.'
+              : 'Filter by category, then add items to your quote request. Custom sourcing for specific product requirements.'}
           </p>
         </div>
 

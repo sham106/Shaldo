@@ -22,13 +22,13 @@ export function SplitHero() {
 
   return (
     <section className="border-b border-hairline bg-surface">
-      <div className="mx-auto max-w-[1240px] px-4 pb-12 pt-10 sm:px-6 lg:px-8 lg:pb-16 lg:pt-14">
+      <div className="mx-auto max-w-[1240px] px-4 pb-10 pt-8 sm:px-6 lg:px-8 lg:pb-14 lg:pt-10">
         {/* Top Editorial Proposition */}
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold tracking-wide text-ink-muted tabular-nums">
+          <p className="text-sm font-semibold tracking-wide text-ink-muted tabular-nums">
             {HOME_DATA.hero.eyebrow[lang]}
           </p>
-          <h1 className="mt-3 font-serif text-[clamp(2.25rem,4.2vw,3.75rem)] font-semibold leading-[1.08] tracking-tight text-navy">
+          <h1 className="mt-3 font-serif text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.08] tracking-tight text-navy">
             {HOME_DATA.hero.headline[lang]}
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
@@ -36,12 +36,9 @@ export function SplitHero() {
           </p>
         </div>
 
-        {/* One-Click Intent Switcher */}
-        <IntentSwitcher />
-
         {/* Interactive Split-Door Panels */}
         <div
-          className="mt-8 flex flex-col gap-4 lg:min-h-[450px] lg:flex-row lg:items-stretch lg:gap-5"
+          className="mt-6 flex flex-col gap-4 lg:min-h-[450px] lg:flex-row lg:items-stretch lg:gap-5"
           onMouseLeave={() => setActiveDoor(null)}
         >
           {HOME_DATA.doors.map((door) => {
@@ -89,7 +86,7 @@ export function SplitHero() {
                 <div className="relative z-10">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p
-                      className={`text-xs font-semibold tracking-wide ${
+                      className={`text-sm font-semibold tracking-wide ${
                         isHealthcare ? 'text-[#B4E4E6]' : 'text-[#F1CE8A]'
                       }`}
                     >
@@ -161,6 +158,9 @@ export function SplitHero() {
             );
           })}
         </div>
+
+        {/* One-Click Intent Switcher */}
+        <IntentSwitcher />
       </div>
     </section>
   );

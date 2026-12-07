@@ -5,9 +5,12 @@ import { useTranslation } from 'react-i18next';
 import { SeoHead } from '@/src/components/ui/SeoHead';
 import { ArcDivider } from '@/src/components/ui/ArcDivider';
 import { PermitPathfinder } from '@/src/components/corporate/PermitPathfinder';
-import { ProcessTimeline } from '@/src/components/corporate/ProcessTimeline';
 import { ConsultationForm } from '@/src/components/corporate/ConsultationForm';
-import { PERMIT_CATEGORIES } from '@/src/data/permits';
+import {
+  CORPORATE_INTRO,
+  RESIDENCY_SECTION,
+  RESIDENCY_SERVICES,
+} from '@/src/data/corporate';
 
 export default function ImmigrationPage() {
   const { t, i18n } = useTranslation();
@@ -42,9 +45,7 @@ export default function ImmigrationPage() {
               {t('routes.immigration.heading')}
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-              {lang === 'fr'
-                ? 'Accompagnement complet pour les Occupation Permits, permis de résidence, visas et installation à Maurice avec liaison directe auprès de l’EDB et du Bureau de l’Immigration.'
-                : 'Structured facilitation for Investor, Professional, Self-Employed, Retired, Dependent, and Permanent Residence pathways with direct EDB and Passport & Immigration Office liaison.'}
+              {RESIDENCY_SECTION.intro[lang]}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
@@ -81,65 +82,32 @@ export default function ImmigrationPage() {
 
       <ArcDivider accent="gold" />
 
-      {/* Permit Categories & Relocation Scope */}
+      {/* Residency services (flyer section 02) */}
       <section className="mx-auto max-w-[1240px] px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-wide text-gold-text">
-            {lang === 'fr'
-              ? 'Catégories de Permis & Assistance'
-              : 'Permits & Relocation Scope'}
-          </p>
+        <div className="max-w-3xl">
+          <p className="text-sm font-semibold tracking-wide text-gold-text">02</p>
           <h2 className="mt-2 font-serif text-3xl font-semibold text-navy sm:text-4xl">
-            {lang === 'fr'
-              ? 'Liaison directe EDB et Passport & Immigration Office.'
-              : 'Direct EDB and Passport & Immigration liaison.'}
+            {RESIDENCY_SECTION.title[lang]}
           </h2>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {PERMIT_CATEGORIES.map((permit) => (
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {RESIDENCY_SERVICES.map((service, index) => (
             <article
-              key={permit.id}
-              className="flex flex-col justify-between rounded-xl border border-hairline bg-surface p-6"
+              key={service.id}
+              className="rounded-xl border border-hairline bg-surface p-6"
             >
-              <div>
-                <p className="text-xs font-semibold tracking-wide text-gold-text">
-                  {permit.authority[lang]}
-                </p>
-                <h3 className="mt-2 font-serif text-2xl font-semibold text-navy">
-                  {permit.title[lang]}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-                  {permit.summary[lang]}
-                </p>
-              </div>
-              <ul className="mt-5 space-y-1.5 border-t border-hairline pt-4 text-xs leading-relaxed text-ink-muted">
-                {permit.highlights.map((item, idx) => (
-                  <li key={idx}>— {item[lang]}</li>
-                ))}
-              </ul>
+              <p className="text-sm font-semibold tracking-wide text-gold-text tabular-nums">
+                {String(index + 1).padStart(2, '0')}.
+              </p>
+              <h3 className="mt-2 font-serif text-2xl font-semibold text-navy">
+                {service.title[lang]}
+              </h3>
+              <p className="mt-2.5 text-base leading-relaxed text-ink-muted">
+                {service.description[lang]}
+              </p>
             </article>
           ))}
-        </div>
-      </section>
-
-      <ArcDivider accent="gold" />
-
-      {/* Animated Process Timeline */}
-      <section className="mx-auto max-w-[1240px] px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-wide text-gold-text">
-            {lang === 'fr' ? 'Parcours de Dépôt' : 'Application Timeline'}
-          </p>
-          <h2 className="mt-2 font-serif text-3xl font-semibold text-navy sm:text-4xl">
-            {lang === 'fr'
-              ? 'De votre premier message jusqu’à la remise du permis.'
-              : 'From initial assessment to permit approval.'}
-          </h2>
-        </div>
-
-        <div className="mt-8">
-          <ProcessTimeline />
         </div>
       </section>
 
@@ -155,14 +123,10 @@ export default function ImmigrationPage() {
               {t('common.bookConsultation')}
             </p>
             <h2 className="mt-2 font-serif text-3xl font-semibold text-navy">
-              {lang === 'fr'
-                ? 'Valider votre dossier avec un conseiller.'
-                : 'Review your permit dossier with our team.'}
+              {lang === 'fr' ? CORPORATE_INTRO.cta.fr : CORPORATE_INTRO.cta.en}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-              {lang === 'fr'
-                ? 'Le résultat de l’Assistant Permis peut être prérempli ci-contre pour accélérer notre première analyse.'
-                : 'Your Permit Pathfinder output carries directly into the form so we can verify documents and timelines quickly.'}
+              {CORPORATE_INTRO.partner[lang]}
             </p>
           </div>
           <div className="lg:col-span-8">

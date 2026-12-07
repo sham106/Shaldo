@@ -14,9 +14,9 @@ export function LoadingScreen() {
         <img
           src={SITE_CONFIG.logos.navy}
           alt={t('common.brandAlt')}
-          width={96}
-          height={96}
-          className="h-24 w-24 object-contain"
+          width={128}
+          height={128}
+          className="h-32 w-32 object-contain"
         />
       </div>
       <p className="mt-2 text-sm font-medium tracking-wide text-ink-muted">

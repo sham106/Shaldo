@@ -269,8 +269,8 @@ export function ConsultationForm({
             className="mt-1.5 block w-full rounded-md border border-hairline bg-canvas px-3.5 py-2.5 text-sm leading-relaxed text-ink placeholder:text-ink-subtle focus:border-navy focus:outline-none"
             placeholder={
               isFr
-                ? 'Décrivez votre projet de société, vos besoins comptables ou la catégorie de permis envisagée...'
-                : 'Describe your planned company structure, compliance needs, or target permit timeline...'
+                ? 'Parlez-nous de votre société ou de votre besoin de permis...'
+                : 'Tell us about your company or permit requirement...'
             }
           />
           {errors.message && (
@@ -284,8 +284,8 @@ export function ConsultationForm({
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-ink-muted">
           {isFr
-            ? 'Aucun paiement en ligne — génère un récapitulatif direct par e-mail ou WhatsApp.'
-            : 'Validated client-side — generates a prefilled summary for direct email or WhatsApp dispatch.'}
+            ? 'Votre demande sera envoyée par e-mail ou WhatsApp.'
+            : 'Your request will be sent by email or WhatsApp.'}
         </p>
         <button
           type="submit"

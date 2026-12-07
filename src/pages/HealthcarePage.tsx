@@ -10,7 +10,7 @@ import { RfqDrawer } from '@/src/components/healthcare/RfqDrawer';
 import {
   HEALTHCARE_OVERVIEW,
   HEALTHCARE_SERVICES,
-} from '@/src/data/services';
+} from '@/src/data/healthcare';
 import { PRODUCT_CATEGORIES } from '@/src/data/products';
 
 export default function HealthcarePage() {
@@ -43,9 +43,7 @@ export default function HealthcarePage() {
               {t('routes.healthcare.heading')}
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
-              {lang === 'fr'
-                ? 'Fondée à Maurice, Shaldo Ltd est un fournisseur et distributeur de confiance de produits médicaux et de santé. Nous relions innovation et accessibilité pour garantir un accès fiable à des solutions de soins de qualité.'
-                : 'Founded in Mauritius, Shaldo Ltd is a trusted supplier and distributor of medical and healthcare products. We bridge the gap between innovation and accessibility, ensuring reliable access to quality healthcare solutions.'}
+              {HEALTHCARE_OVERVIEW.about[lang]}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -79,7 +77,7 @@ export default function HealthcarePage() {
             </div>
             <div>
               <p className="text-xs font-semibold tracking-wide text-[#B4E4E6]">
-                {lang === 'fr' ? 'Vision Régionale' : 'Indian Ocean Vision'}
+                {lang === 'fr' ? 'Notre Vision' : 'Our Vision'}
               </p>
               <p className="mt-2 text-sm leading-relaxed text-white/85 sm:text-base">
                 {HEALTHCARE_OVERVIEW.vision[lang]}
@@ -97,13 +95,13 @@ export default function HealthcarePage() {
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-wide text-healthcare">
               {lang === 'fr'
-                ? 'Portefeuille Produits B2B'
-                : 'B2B Product Portfolio'}
+                ? 'Catégories de produits'
+                : 'Product Categories'}
             </p>
             <h2 className="mt-2 font-serif text-3xl font-semibold text-navy sm:text-4xl">
               {lang === 'fr'
-                ? 'Consommables, équipements hospitaliers et laboratoire.'
-                : 'Consumables, hospital equipment, and laboratory supply.'}
+                ? 'Consommables médicaux, équipements hospitaliers et articles de laboratoire.'
+                : 'Medical consumables, hospital equipment, and laboratory items.'}
             </h2>
           </div>
           <Link
@@ -132,7 +130,7 @@ export default function HealthcarePage() {
                   {cat.label[lang]}
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-                  {cat.summary[lang]}
+                  {cat.items?.[lang]}
                 </p>
               </div>
               <p className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-healthcare">
@@ -156,13 +154,13 @@ export default function HealthcarePage() {
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-wide text-healthcare">
             {lang === 'fr'
-              ? 'Capacités Opérationnelles'
-              : 'Distribution Capabilities'}
+              ? 'Pourquoi nous choisir ?'
+              : 'Why Choose Us?'}
           </p>
           <h2 className="mt-2 font-serif text-3xl font-semibold text-navy sm:text-4xl">
             {lang === 'fr'
-              ? 'Cinq piliers au service des établissements de santé.'
-              : 'Five operational pillars serving hospitals and clinics.'}
+              ? 'Notre périmètre de services.'
+              : 'Our scope of services.'}
           </h2>
         </div>
 
@@ -183,11 +181,6 @@ export default function HealthcarePage() {
                   {service.summary[lang]}
                 </p>
               </div>
-              <ul className="mt-5 space-y-1.5 border-t border-hairline pt-4 text-xs leading-relaxed text-ink-muted">
-                {service.deliverables.map((item, idx) => (
-                  <li key={idx}>— {item[lang]}</li>
-                ))}
-              </ul>
             </article>
           ))}
         </div>

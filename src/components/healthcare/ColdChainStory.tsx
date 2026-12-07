@@ -5,15 +5,21 @@ import {
   useScroll,
   useTransform,
 } from 'framer-motion';
-import { Building2, Factory, Snowflake, Truck } from 'lucide-react';
+import { Building2, ClipboardCheck, Factory, Snowflake, Truck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { COLD_CHAIN_STAGES, type ColdChainStage } from '@/src/data/services';
+import {
+  COLD_CHAIN_STAGES,
+  HEALTHCARE_QUALITY,
+  type ColdChainStage,
+} from '@/src/data/healthcare';
 
 function StageIcon({ id }: { id: ColdChainStage['id'] }) {
   const iconClass = 'h-5 w-5 text-healthcare shrink-0';
   switch (id) {
     case 'manufacturer':
       return <Factory className={iconClass} aria-hidden="true" />;
+    case 'procurement':
+      return <ClipboardCheck className={iconClass} aria-hidden="true" />;
     case 'storage':
       return <Snowflake className={iconClass} aria-hidden="true" />;
     case 'transport':
@@ -25,7 +31,7 @@ function StageIcon({ id }: { id: ColdChainStage['id'] }) {
 
 function StaticColdChainList({ lang }: { lang: 'en' | 'fr' }) {
   return (
-    <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+    <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-5">
       {COLD_CHAIN_STAGES.map((stage) => (
         <article
           key={stage.id}
@@ -41,18 +47,10 @@ function StaticColdChainList({ lang }: { lang: 'en' | 'fr' }) {
             <h3 className="mt-4 font-serif text-2xl font-semibold text-navy">
               {stage.title[lang]}
             </h3>
-            <p className="mt-1 text-xs font-semibold text-healthcare tabular-nums">
-              {stage.temperatureBand[lang]}
-            </p>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted">
               {stage.summary[lang]}
             </p>
           </div>
-          <ul className="mt-5 space-y-1.5 border-t border-hairline pt-4 text-xs leading-relaxed text-ink-muted">
-            {stage.controls.map((ctrl, idx) => (
-              <li key={idx}>— {ctrl[lang]}</li>
-            ))}
-          </ul>
         </article>
       ))}
     </div>
@@ -80,7 +78,7 @@ function AnimatedColdChainTrack({ lang }: { lang: 'en' | 'fr' }) {
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-5">
         {COLD_CHAIN_STAGES.map((stage, index) => (
           <motion.article
             key={stage.id}
@@ -100,18 +98,10 @@ function AnimatedColdChainTrack({ lang }: { lang: 'en' | 'fr' }) {
               <h3 className="mt-4 font-serif text-2xl font-semibold text-navy">
                 {stage.title[lang]}
               </h3>
-              <p className="mt-1 text-xs font-semibold text-healthcare tabular-nums">
-                {stage.temperatureBand[lang]}
-              </p>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted">
                 {stage.summary[lang]}
               </p>
             </div>
-            <ul className="mt-5 space-y-1.5 border-t border-hairline pt-4 text-xs leading-relaxed text-ink-muted">
-              {stage.controls.map((ctrl, idx) => (
-                <li key={idx}>— {ctrl[lang]}</li>
-              ))}
-            </ul>
           </motion.article>
         ))}
       </div>
@@ -129,18 +119,18 @@ export function ColdChainStory() {
       <div className="max-w-2xl">
         <p className="text-xs font-semibold tracking-wide text-healthcare">
           {lang === 'fr'
-            ? 'Chaîne du Froid & Traçabilité'
-            : 'End-to-End Cold-Chain Story'}
+            ? 'Notre chaîne d’approvisionnement'
+            : 'Our supply chain'}
         </p>
         <h2 className="mt-2 font-serif text-3xl font-semibold text-navy sm:text-4xl">
           {lang === 'fr'
-            ? 'Du fabricant certifié jusqu’à la réception hospitalière.'
-            : 'From certified manufacturer to hospital handover.'}
+            ? 'Des fabricants aux hôpitaux, cliniques et prestataires.'
+            : 'From manufacturer to hospitals, clinics, and providers.'}
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
           {lang === 'fr'
-            ? 'Chaque étape préserve l’intégrité thermique, la validité des lots et la continuité d’approvisionnement clinique.'
-            : 'Every stage is designed to protect thermal stability, batch integrity, and clinical delivery reliability across Mauritius and the Indian Ocean.'}
+            ? HEALTHCARE_QUALITY.operations.fr
+            : HEALTHCARE_QUALITY.operations.en}
         </p>
       </div>
 

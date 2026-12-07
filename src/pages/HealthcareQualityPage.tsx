@@ -6,6 +6,7 @@ import { ArcDivider } from '@/src/components/ui/ArcDivider';
 import { HealthcareSubNav } from '@/src/components/healthcare/HealthcareSubNav';
 import { CertificationStrip } from '@/src/components/healthcare/CertificationStrip';
 import { ColdChainStory } from '@/src/components/healthcare/ColdChainStory';
+import { HEALTHCARE_QUALITY } from '@/src/data/healthcare';
 import { RfqDrawer } from '@/src/components/healthcare/RfqDrawer';
 
 export default function HealthcareQualityPage() {
@@ -15,36 +16,13 @@ export default function HealthcareQualityPage() {
   const qualityPillars = [
     {
       number: '01',
-      title: {
-        en: 'Manufacturer Qualification',
-        fr: 'Qualification des Fabricants',
-      },
-      body: {
-        en: 'We partner exclusively with reputable international manufacturers holding valid ISO, CE, and WHO-GMP accreditations, backed by Certificates of Analysis and conformity dossiers.',
-        fr: 'Partenariat exclusif avec des fabricants internationaux détenant les certifications ISO, CE et WHO-GMP avec dossiers de conformité.',
-      },
+      title: { en: 'Reputable manufacturers', fr: 'Fabricants réputés' },
+      body: HEALTHCARE_QUALITY.manufacturers,
     },
     {
       number: '02',
-      title: {
-        en: 'Standardized Intake & Warehousing',
-        fr: 'Réception & Entreposage Standardisés',
-      },
-      body: {
-        en: 'Every incoming shipment undergoes seal verification, batch-code recording, and expiry inspection prior to segregated ambient or cold-room placement.',
-        fr: 'Chaque arrivage fait l’objet d’un contrôle des scellés, numéros de lot et dates de péremption avant mise en stock ambiant ou réfrigéré.',
-      },
-    },
-    {
-      number: '03',
-      title: {
-        en: 'Temperature-Controlled Logistics',
-        fr: 'Logistique à Température Contrôlée',
-      },
-      body: {
-        en: 'Sensitive reagents, rapid test kits, and clinical products travel inside monitored thermal transport envelopes to hospitals and diagnostic labs.',
-        fr: 'Les réactifs sensibles, tests rapides et produits cliniques voyagent en enveloppe thermique surveillée jusqu’aux hôpitaux et laboratoires.',
-      },
+      title: { en: 'Operations', fr: 'Opérations' },
+      body: HEALTHCARE_QUALITY.operations,
     },
   ];
 
@@ -67,8 +45,8 @@ export default function HealthcareQualityPage() {
           </h1>
           <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
             {lang === 'fr'
-              ? 'La fiabilité clinique repose sur l’origine vérifiée des produits, des conditions de stockage maîtrisées et une livraison sans rupture thermique.'
-              : 'Clinical safety depends on verified manufacturer provenance, disciplined storage controls, and unbroken temperature-controlled delivery.'}
+              ? 'Garantir l’intégrité des produits à chaque étape.'
+              : 'Guaranteeing product integrity at every stage.'}
           </p>
           <div className="mt-6">
             <Link
@@ -81,7 +59,7 @@ export default function HealthcareQualityPage() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {qualityPillars.map((item) => (
             <article
               key={item.number}

@@ -14,14 +14,14 @@ const HEALTHCARE_TABS = [
   {
     to: '/healthcare/quality',
     end: false,
-    en: 'Quality & Cold Chain',
-    fr: 'Qualité & Chaîne du Froid',
+    en: 'Quality',
+    fr: 'Qualité',
   },
   {
     to: '/healthcare/tenders',
     end: false,
-    en: 'Tenders & Procurement',
-    fr: 'Appels d’Offres',
+    en: 'Tender & B2B',
+    fr: 'Appels d’offres & B2B',
   },
 ];
 

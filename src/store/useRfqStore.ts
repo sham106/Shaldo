@@ -3,7 +3,6 @@ import { persist } from 'zustand/middleware';
 
 export interface RfqItem {
   id: string;
-  sku: string;
   name: string;
   category: 'Consumables' | 'Equipment' | 'Laboratory';
   quantity: number;
@@ -59,6 +58,8 @@ export const useRfqStore = create<RfqState>()(
     }),
     {
       name: 'shaldo-rfq-basket',
+      version: 2,
+      migrate: () => ({ items: [] }),
       partialize: (state) => ({ items: state.items }),
     }
   )

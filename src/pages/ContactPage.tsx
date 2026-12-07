@@ -114,8 +114,8 @@ export default function ContactPage() {
             </h1>
             <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
               {isFr
-                ? 'Nos bureaux de Highlands et Pinewood Garden, Wooton à Maurice répondent directement aux demandes Santé et Entreprise / Immigration.'
-                : 'Reach our Mauritius offices in Highlands and Pinewood Garden, Wooton for Healthcare procurement or Corporate & Immigration advisory.'}
+                ? 'Shaldo Ltd — Corporate & Immigration : Highlands, Maurice. Santé : Pinewood Garden, Wooton.'
+                : 'Shaldo Ltd — Corporate & Immigration: Highlands, Mauritius. Healthcare: Pinewood Garden, Wooton.'}
             </p>
           </div>
         </div>
@@ -164,6 +164,14 @@ export default function ContactPage() {
                     <dd className="mt-0.5 space-y-1 tabular-nums">
                       {SITE_CONFIG.phones.map((phone) => (
                         <div key={phone.raw}>
+                          <span className="block text-sm text-ink-muted">
+                            {phone.division === 'corporate'
+                              ? 'Corporate & Immigration'
+                              : isFr
+                                ? 'Santé'
+                                : 'Healthcare'}
+                            {phone.whatsapp ? ' · WhatsApp' : ''}
+                          </span>
                           <a
                             href={`tel:+${phone.raw}`}
                             className="font-semibold text-navy hover:underline"
@@ -187,10 +195,12 @@ export default function ContactPage() {
                     </dt>
                     <dd className="mt-0.5 space-y-1 text-ink-muted">
                       <p>
+                        <span className="block text-sm">Corporate & Immigration</span>
                         {SITE_CONFIG.addresses[0].street},{' '}
                         {SITE_CONFIG.addresses[0].country}
                       </p>
                       <p>
+                        <span className="block text-sm">{isFr ? 'Santé' : 'Healthcare'}</span>
                         {SITE_CONFIG.addresses[1].street},{' '}
                         {SITE_CONFIG.addresses[1].country}
                       </p>
@@ -456,42 +466,6 @@ export default function ContactPage() {
                 </div>
               </form>
             )}
-          </div>
-        </div>
-
-        {/* Office Map Embed (Highlands & Pinewood Garden, Wooton, Mauritius) */}
-        <div className="mt-12 overflow-hidden rounded-xl border border-hairline bg-surface">
-          <div className="flex flex-col gap-2 border-b border-hairline px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="font-serif text-2xl font-semibold text-navy">
-                {isFr
-                  ? 'Localisation — Highlands & Wooton, Île Maurice'
-                  : 'Office Location — Highlands & Wooton, Mauritius'}
-              </h2>
-              <p className="text-xs text-ink-muted">
-                Highlands, Mauritius · Pinewood Garden, Wooton, Mauritius
-              </p>
-            </div>
-            <a
-              href="https://www.openstreetmap.org/?mlat=-20.295&mlon=57.510#map=14/-20.295/57.510"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy hover:underline whitespace-nowrap shrink-0"
-            >
-              <span>
-                {isFr ? 'Ouvrir la carte complète' : 'Open larger map'}
-              </span>
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="aspect-[16/7] min-h-[260px] w-full bg-surface-muted">
-            <iframe
-              title="Map showing Highlands and Wooton in Mauritius"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=57.485%2C-20.315%2C57.535%2C-20.275&layer=mapnik&marker=-20.295%2C57.510"
-              loading="lazy"
-              className="h-full w-full border-0"
-            />
           </div>
         </div>
       </section>

@@ -10,9 +10,6 @@ export const en = {
     learnMore: 'Explore section',
     menuOpen: 'Open navigation menu',
     menuClose: 'Close navigation menu',
-    stagePendingTitle: 'Scheduled for next build stage',
-    stagePendingBody:
-      'Stage 1 establishes the design system, bilingual foundation, adaptive navigation shell, and routing architecture. This page content will be completed in its dedicated build stage.',
     returnHome: 'Return to homepage',
   },
   nav: {
@@ -20,28 +17,25 @@ export const en = {
     corporate: 'Corporate',
     immigration: 'Immigration',
     about: 'About',
-    insights: 'Insights',
     contact: 'Contact',
   },
   footer: {
     summary:
-      'A Mauritius-registered enterprise delivering ISO-certified healthcare distribution alongside corporate registration, statutory compliance, and immigration advisory.',
+      'Founded in Mauritius, Shaldo Ltd is a trusted supplier and distributor of medical and healthcare products, and a corporate and immigration services partner.',
     healthcareHeading: 'Shaldo Healthcare',
     corporateHeading: 'Corporate & Immigration',
     companyHeading: 'Company & Offices',
     healthcareOverview: 'Healthcare Overview',
     productCatalogue: 'Product Catalogue',
-    qualityCompliance: 'Quality & Cold Chain',
-    tendersProcurement: 'Tenders & Procurement',
+    qualityCompliance: 'Quality',
+    tendersProcurement: 'Tender & B2B',
     corporateServices: 'Corporate Services',
     permitPathfinder: 'Permit Pathfinder',
-    insightsFaq: 'Insights & FAQ',
     contactOffice: 'Contact & Directions',
     aboutShaldo: 'About Shaldo Ltd',
     brnLabel: 'BRN',
     hoursLabel: 'Office Hours',
     rights: 'All rights reserved.',
-    compliantNote: 'Operating in compliance with the laws of the Republic of Mauritius.',
   },
   whatsapp: {
     ariaLabel: 'Message Shaldo Ltd on WhatsApp',
@@ -57,74 +51,67 @@ export const en = {
   },
   routes: {
     home: {
-      title: 'Shaldo Ltd — Two Doors, One Trusted Partner in Mauritius',
+      title: 'Shaldo Ltd — Healthcare Supply and Corporate & Immigration Services, Mauritius',
       description:
-        'Mauritius-based partner for ISO-certified healthcare product distribution and end-to-end corporate incorporation, statutory compliance, and expatriate permit facilitation.',
-      kicker: 'Mauritius · Healthcare Supply & Corporate Advisory',
+        'Shaldo Ltd is a trusted supplier and distributor of medical and healthcare products, offering end-to-end business registration, statutory compliance, and expatriate permit facilitation in Mauritius.',
+      kicker: 'Mauritius · BRN C24215048',
       heading: 'Two doors, one trusted partner.',
     },
     healthcare: {
-      title: 'Shaldo Healthcare — Medical Supply & Distribution in Mauritius',
+      title: 'Shaldo Healthcare — Access Health Equity',
       description:
-        'Access Health Equity. Quality medical consumables, hospital equipment, and laboratory items with temperature-controlled logistics across the Indian Ocean.',
+        'Medical consumables, hospital equipment, and laboratory items for public and private hospitals, clinics, and providers.',
       kicker: 'Shaldo Healthcare · Access Health Equity',
-      heading: 'Dependable medical supply across Mauritius and the Indian Ocean.',
+      heading: 'Quality, affordable medical products and dependable supply chain solutions.',
     },
     healthcareProducts: {
-      title: 'Product Catalogue — Shaldo Healthcare',
+      title: 'Product Categories — Shaldo Healthcare',
       description:
-        'Browse medical consumables, hospital equipment, and laboratory diagnostics for B2B quotation.',
-      kicker: 'Shaldo Healthcare · B2B Catalogue',
+        'Medical consumables, hospital equipment, and laboratory items.',
+      kicker: 'Shaldo Healthcare · Product Categories',
       heading: 'Medical consumables, hospital equipment, and laboratory items.',
     },
     healthcareQuality: {
-      title: 'Quality Standards & Cold-Chain Logistics — Shaldo Healthcare',
+      title: 'Our Commitment to Quality — Shaldo Healthcare',
       description:
-        'ISO, CE, and WHO-GMP partner sourcing with temperature-controlled storage and hospital delivery.',
-      kicker: 'Shaldo Healthcare · Quality Assurance',
-      heading: 'Standardized procurement and temperature-controlled distribution.',
+        'Reputable international manufacturers, global standards (ISO, CE, WHO-GMP), standardized procurement, proper storage, and temperature-controlled logistics.',
+      kicker: 'Shaldo Healthcare · Quality',
+      heading: 'Our Commitment to Quality',
     },
     healthcareTenders: {
-      title: 'Tenders & Institutional Procurement — Shaldo Healthcare',
+      title: 'Tender & B2B — Shaldo Healthcare',
       description:
-        'Institutional supply capability for public hospitals, private clinics, and regional healthcare tenders.',
-      kicker: 'Shaldo Healthcare · Institutional Supply',
-      heading: 'Tender readiness and dependable B2B procurement.',
+        'Servicing large-scale contracts and business partners.',
+      kicker: 'Shaldo Healthcare · Tender & B2B',
+      heading: 'Tender & B2B',
     },
     corporate: {
-      title: 'Shaldo Corporate Services — Company Incorporation & Compliance in Mauritius',
+      title: 'Corporate & Business Services — Shaldo Ltd',
       description:
-        'End-to-end company incorporation, corporate secretarial compliance, CBRIS filings, MRA accounting, and NLTA vehicle transfers in Mauritius.',
-      kicker: 'Shaldo Corporate Services',
-      heading: 'Company incorporation, statutory compliance, and ongoing administration.',
+        'Seamless corporate setup, statutory administration, and ongoing compliance support in Mauritius.',
+      kicker: 'Corporate & Immigration Services',
+      heading: 'Corporate & Business Services (CBRIS & More)',
     },
     immigration: {
-      title: 'Permit Pathfinder & Mauritius Immigration — Shaldo Corporate',
+      title: 'Residency, Work Permits & EDB Liaison — Shaldo Ltd',
       description:
-        'Explore Occupation Permits, Residence Permits, and relocation advisory in Mauritius with direct EDB and Passport & Immigration Office liaison.',
-      kicker: 'Shaldo Residency & Permits',
-      heading: 'Occupation permits, residency pathways, and relocation facilitation.',
+        'Dedicated advisory and regulatory liaison for foreign investors, expatriate professionals, and families relocating to Mauritius.',
+      kicker: 'Residency, Work Permits & EDB Liaison Services',
+      heading: 'Residency, Work Permits & EDB Liaison Services',
     },
     about: {
-      title: 'About Shaldo Ltd — Mauritius Healthcare & Corporate Partner',
+      title: 'About Shaldo Ltd',
       description:
-        'Learn about Shaldo Ltd, our values of integrity, reliability, quality, and customer focus across Mauritius and the Indian Ocean region.',
-      kicker: 'About Shaldo Ltd · BRN C24215048',
-      heading: 'Built on integrity, reliability, quality, and customer focus.',
-    },
-    insights: {
-      title: 'Insights & Frequently Asked Questions — Shaldo Ltd',
-      description:
-        'Practical guides on Mauritius Occupation Permits, corporate compliance, and healthcare procurement standards.',
-      kicker: 'Insights & Regulatory Guides',
-      heading: 'Practical answers on Mauritius corporate compliance, permits, and supply.',
+        'Founded in Mauritius, Shaldo Ltd is a trusted supplier and distributor of medical and healthcare products.',
+      kicker: 'About Us · BRN C24215048',
+      heading: 'About Us',
     },
     contact: {
-      title: 'Contact Shaldo Ltd — Highlands & Wooton, Mauritius',
+      title: 'Contact Shaldo Ltd',
       description:
-        'Reach Shaldo Ltd in Highlands and Pinewood Garden, Wooton, Mauritius by email, telephone, or WhatsApp.',
-      kicker: 'Contact Shaldo Ltd',
-      heading: 'Speak directly with our Mauritius advisory and supply desk.',
+        'Contact Shaldo Ltd by email, telephone, or WhatsApp.',
+      kicker: 'Contact Us',
+      heading: 'Contact Us',
     },
     notFound: {
       title: 'Page Not Found — Shaldo Ltd',

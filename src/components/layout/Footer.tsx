@@ -21,10 +21,10 @@ export function Footer() {
               <img
                 src={SITE_CONFIG.logos.white}
                 alt={t('common.brandAlt')}
-                width={80}
-                height={80}
+                width={128}
+                height={128}
                 loading="lazy"
-                className="h-20 w-20 object-contain"
+                className="h-28 w-28 object-contain"
               />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/80">
@@ -95,25 +95,37 @@ export function Footer() {
                   {SITE_CONFIG.email}
                 </a>
               </p>
-              <p className="space-x-2 tabular-nums">
-                {SITE_CONFIG.phones.map((phone, index) => (
-                  <span key={phone.raw}>
-                    {index > 0 && <span aria-hidden="true">· </span>}
+              {SITE_CONFIG.phones.map((phone) => {
+                const address = SITE_CONFIG.addresses.find(
+                  (a) => a.division === phone.division
+                );
+                const label =
+                  phone.division === 'corporate'
+                    ? isFrench
+                      ? 'Corporate & Immigration'
+                      : 'Corporate & Immigration'
+                    : isFrench
+                      ? 'Santé'
+                      : 'Healthcare';
+                return (
+                  <p key={phone.raw} className="pt-2 leading-relaxed">
+                    <span className="block text-sm font-semibold text-white">
+                      {label}
+                    </span>
                     <a
                       href={`tel:+${phone.raw}`}
-                      className="transition-colors hover:text-white"
+                      className="tabular-nums transition-colors hover:text-white"
                     >
                       {phone.display}
                     </a>
-                  </span>
-                ))}
-              </p>
-              <p className="pt-1 leading-relaxed text-white/75">
-                {SITE_CONFIG.addresses[0].street}, {SITE_CONFIG.addresses[0].country}
-                <br />
-                {SITE_CONFIG.addresses[1].street}, {SITE_CONFIG.addresses[1].country}
-              </p>
-              <p className="pt-1 text-xs leading-relaxed text-white/70 tabular-nums">
+                    <br />
+                    <span className="text-white/75">
+                      {address?.street}, {address?.country}
+                    </span>
+                  </p>
+                );
+              })}
+              <p className="pt-3 text-sm leading-relaxed text-white/75 tabular-nums">
                 {t('footer.hoursLabel')}:{' '}
                 {isFrench ? SITE_CONFIG.hours.weekdaysFr : SITE_CONFIG.hours.weekdays}{' '}
                 · {isFrench ? SITE_CONFIG.hours.saturdayFr : SITE_CONFIG.hours.saturday}
@@ -122,11 +134,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/15 pt-6 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/15 pt-6 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {currentYear} {SITE_CONFIG.companyName}. {t('footer.rights')}
           </p>
-          <p>{t('footer.compliantNote')}</p>
         </div>
       </div>
     </footer>

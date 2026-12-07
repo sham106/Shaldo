@@ -107,7 +107,7 @@ export function RfqDrawer() {
   const onSubmit = async (values: RfqFormValues) => {
     const itemLines = items.map(
       (item) =>
-        `- ${item.sku} | ${item.name} (${item.category}) × ${item.quantity}`
+        `- ${item.name} (${item.category}) × ${item.quantity}`
     );
 
     const message = [
@@ -283,8 +283,8 @@ export function RfqDrawer() {
                       className="flex items-start justify-between gap-3 p-4"
                     >
                       <div className="min-w-0">
-                        <p className="text-xs font-medium text-healthcare tabular-nums">
-                          {item.sku} · {item.category}
+                        <p className="text-sm font-medium text-healthcare">
+                          {item.category}
                         </p>
                         <p className="mt-0.5 text-sm font-semibold text-ink">
                           {item.name}

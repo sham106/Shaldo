@@ -10,9 +10,6 @@ export const fr = {
     learnMore: 'Explorer la section',
     menuOpen: 'Ouvrir le menu de navigation',
     menuClose: 'Fermer le menu de navigation',
-    stagePendingTitle: 'Prévu pour la prochaine étape de construction',
-    stagePendingBody:
-      'L’étape 1 établit le système de design, la base bilingue, la navigation adaptative et le routage. Le contenu complet de cette page sera livré à son étape dédiée.',
     returnHome: 'Retour à l’accueil',
   },
   nav: {
@@ -20,28 +17,25 @@ export const fr = {
     corporate: 'Entreprise',
     immigration: 'Immigration',
     about: 'À propos',
-    insights: 'Ressources',
     contact: 'Contact',
   },
   footer: {
     summary:
-      'Entreprise enregistrée à Maurice assurant la distribution de produits médicaux certifiés ainsi que la création d’entreprises, la conformité statutaire et l’accompagnement en immigration.',
+      'Fondée à Maurice, Shaldo Ltd est un fournisseur et distributeur de confiance de produits médicaux et de santé, et un partenaire de services corporate et d’immigration.',
     healthcareHeading: 'Shaldo Santé',
     corporateHeading: 'Entreprise & Immigration',
     companyHeading: 'Société & Bureaux',
     healthcareOverview: 'Aperçu Santé',
     productCatalogue: 'Catalogue Produits',
-    qualityCompliance: 'Qualité & Chaîne du Froid',
-    tendersProcurement: 'Appels d’Offres & Achats',
+    qualityCompliance: 'Qualité',
+    tendersProcurement: 'Appels d’offres & B2B',
     corporateServices: 'Services aux Entreprises',
     permitPathfinder: 'Assistant Permis',
-    insightsFaq: 'Ressources & FAQ',
     contactOffice: 'Contact & Bureaux',
     aboutShaldo: 'À propos de Shaldo Ltd',
     brnLabel: 'BRN',
     hoursLabel: 'Horaires',
     rights: 'Tous droits réservés.',
-    compliantNote: 'Opérant en conformité avec les lois de la République de Maurice.',
   },
   whatsapp: {
     ariaLabel: 'Contacter Shaldo Ltd sur WhatsApp',
@@ -57,81 +51,74 @@ export const fr = {
   },
   routes: {
     home: {
-      title: 'Shaldo Ltd — Deux portes, un partenaire de confiance à Maurice',
+      title: 'Shaldo Ltd — Approvisionnement santé et services Corporate & Immigration, Maurice',
       description:
-        'Partenaire mauricien pour la distribution médicale certifiée ISO et l’accompagnement complet en création d’entreprise, conformité et permis de résidence.',
-      kicker: 'Île Maurice · Santé & Conseil aux Entreprises',
+        'Shaldo Ltd est un fournisseur et distributeur de confiance de produits médicaux et de santé, et propose l’enregistrement d’entreprise de bout en bout, la conformité statutaire et la facilitation des permis pour expatriés à Maurice.',
+      kicker: 'Île Maurice · BRN C24215048',
       heading: 'Deux portes, un partenaire de confiance.',
     },
     healthcare: {
-      title: 'Shaldo Santé — Approvisionnement Médical à Maurice',
+      title: 'Shaldo Santé — Access Health Equity',
       description:
-        'Access Health Equity. Consommables médicaux, équipements hospitaliers et matériel de laboratoire sous chaîne du froid dans l’océan Indien.',
+        'Consommables médicaux, équipements hospitaliers et articles de laboratoire pour les hôpitaux, cliniques et prestataires publics et privés.',
       kicker: 'Shaldo Santé · Access Health Equity',
-      heading: 'Un approvisionnement médical fiable à Maurice et dans l’océan Indien.',
+      heading: 'Des produits médicaux de qualité et abordables et des solutions de chaîne d’approvisionnement fiables.',
     },
     healthcareProducts: {
-      title: 'Catalogue Produits — Shaldo Santé',
+      title: 'Catégories de produits — Shaldo Santé',
       description:
-        'Parcourez nos consommables médicaux, équipements hospitaliers et articles de laboratoire pour devis B2B.',
-      kicker: 'Shaldo Santé · Catalogue B2B',
-      heading: 'Consommables médicaux, équipements hospitaliers et laboratoire.',
+        'Consommables médicaux, équipements hospitaliers et articles de laboratoire.',
+      kicker: 'Shaldo Santé · Catégories de produits',
+      heading: 'Consommables médicaux, équipements hospitaliers et articles de laboratoire.',
     },
     healthcareQuality: {
-      title: 'Normes Qualité & Chaîne du Froid — Shaldo Santé',
+      title: 'Notre engagement qualité — Shaldo Santé',
       description:
-        'Approvisionnement auprès de fabricants ISO, CE et WHO-GMP avec logistique à température contrôlée.',
-      kicker: 'Shaldo Santé · Assurance Qualité',
-      heading: 'Approvisionnement standardisé et logistique à température contrôlée.',
+        'Fabricants internationaux réputés, normes mondiales (ISO, CE, WHO-GMP), approvisionnement standardisé, stockage adapté et logistique à température contrôlée.',
+      kicker: 'Shaldo Santé · Qualité',
+      heading: 'Notre engagement qualité',
     },
     healthcareTenders: {
-      title: 'Appels d’Offres & Achats Institutionnels — Shaldo Santé',
+      title: 'Appels d’offres & B2B — Shaldo Santé',
       description:
-        'Capacité d’approvisionnement pour hôpitaux publics, cliniques privées et appels d’offres régionaux.',
-      kicker: 'Shaldo Santé · Appels d’Offres',
-      heading: 'Préparation aux appels d’offres et approvisionnement B2B.',
+        'Prise en charge de contrats de grande envergure et de partenaires commerciaux.',
+      kicker: 'Shaldo Santé · Appels d’offres & B2B',
+      heading: 'Appels d’offres & B2B',
     },
     corporate: {
-      title: 'Shaldo Services aux Entreprises — Constitution & Conformité à Maurice',
+      title: 'Services aux entreprises — Shaldo Ltd',
       description:
-        'Constitution de sociétés, secrétariat juridique, portail CBRIS, comptabilité MRA et transfert de véhicules NLTA à Maurice.',
-      kicker: 'Shaldo Services aux Entreprises',
-      heading: 'Constitution de société, conformité statutaire et administration.',
+        'Création d’entreprise fluide, administration statutaire et accompagnement continu en conformité à Maurice.',
+      kicker: 'Services Corporate & Immigration',
+      heading: 'Services aux entreprises (CBRIS & plus)',
     },
     immigration: {
-      title: 'Assistant Permis & Immigration à Maurice — Shaldo Corporate',
+      title: 'Résidence, permis de travail & liaison EDB — Shaldo Ltd',
       description:
-        'Occupation Permits, permis de résidence et accompagnement à l’installation à Maurice avec liaison EDB et Immigration.',
-      kicker: 'Shaldo Résidence & Permis',
-      heading: 'Permis d’occupation, résidence et accompagnement à l’installation.',
+        'Conseil dédié et liaison réglementaire pour les investisseurs étrangers, les professionnels expatriés et les familles s’installant à Maurice.',
+      kicker: 'Résidence, permis de travail & liaison avec l’EDB',
+      heading: 'Résidence, permis de travail & liaison avec l’EDB',
     },
     about: {
-      title: 'À propos de Shaldo Ltd — Maurice',
+      title: 'À propos de Shaldo Ltd',
       description:
-        'Découvrez Shaldo Ltd et nos valeurs d’intégrité, de fiabilité, de qualité et d’attention client à Maurice.',
-      kicker: 'À propos de Shaldo Ltd · BRN C24215048',
-      heading: 'Fondé sur l’intégrité, la fiabilité, la qualité et l’écoute client.',
-    },
-    insights: {
-      title: 'Ressources & Questions Fréquentes — Shaldo Ltd',
-      description:
-        'Guides pratiques sur les Occupation Permits, la conformité des sociétés à Maurice et les normes de distribution médicale.',
-      kicker: 'Ressources & Guides',
-      heading: 'Réponses pratiques sur la conformité, les permis et l’approvisionnement.',
+        'Fondée à Maurice, Shaldo Ltd est un fournisseur et distributeur de confiance de produits médicaux et de santé.',
+      kicker: 'À propos · BRN C24215048',
+      heading: 'À propos',
     },
     contact: {
-      title: 'Contacter Shaldo Ltd — Highlands & Wooton, Maurice',
+      title: 'Contacter Shaldo Ltd',
       description:
-        'Contactez Shaldo Ltd à Highlands et Pinewood Garden, Wooton, Maurice par e-mail, téléphone ou WhatsApp.',
-      kicker: 'Contacter Shaldo Ltd',
-      heading: 'Échangez directement avec nos équipes à Maurice.',
+        'Contactez Shaldo Ltd par e-mail, téléphone ou WhatsApp.',
+      kicker: 'Nous contacter',
+      heading: 'Nous contacter',
     },
     notFound: {
       title: 'Page introuvable — Shaldo Ltd',
       description: 'La page demandée est introuvable sur Shaldo Ltd.',
       code: '404',
       heading: 'Cette page est introuvable.',
-      body: 'Le lien a peut-être été déplacé ou mal saisi. Choisissez l’une de nos deux divisions ou revenez à l’accueil.',
+      body: 'Le lien a peut-être changé ou contient une erreur. Choisissez l’une de nos deux divisions ou retournez à l’accueil.',
     },
   },
   errorBoundary: {

@@ -1,75 +1,41 @@
-# Shaldo Ltd — Mauritius Healthcare Supply & Corporate Advisory
+# Shaldo Ltd website
 
-Production React + TypeScript web application for **Shaldo Ltd** (BRN: `C24215048`, Republic of Mauritius), uniting its two business lines under one brand:
+React + TypeScript website for **Shaldo Ltd** (BRN `C24215048`, Mauritius), with two divisions under one brand:
 
-1. **Shaldo Healthcare** (*Access Health Equity*) — B2B medical consumables, hospital equipment, and laboratory supply across Mauritius and the Indian Ocean region.
-2. **Shaldo Corporate & Immigration Services** — Company incorporation, statutory compliance, MRA accounting, NLTA vehicle transfers, and EDB / Immigration permit facilitation.
+1. **Shaldo Healthcare** (*Access Health Equity*): medical consumables, hospital equipment and laboratory items.
+2. **Corporate & Immigration Services**: business registration, statutory compliance and expatriate permit facilitation.
 
-## Tech Stack
+## Content rule
 
-- **Framework**: React + Vite + TypeScript
-- **Styling**: Tailwind CSS v4 (`@theme` tokens in `src/index.css` & `tailwind.config.ts`)
-- **Routing**: React Router v6 with `React.lazy` route-level code splitting
-- **Animation**: Framer Motion (`MotionConfig reducedMotion="user"`)
-- **State**: Zustand (persisted RFQ basket, Permit Pathfinder wizard state, and active division header accent)
-- **Forms & Validation**: React Hook Form + Zod (`submitForm()` service stub in `src/lib/forms.ts`)
-- **Internationalization**: `react-i18next` (English & French, persisted to `localStorage`)
-- **SEO**: `react-helmet-async` per-route metadata, Open Graph tags, `LocalBusiness` & `FAQPage` JSON-LD, `public/sitemap.xml`, `public/robots.txt`
+All website content comes from two documents: the **Company Profile** and the **Corporate & Immigration Services flyer**. Wording is kept as in the documents; French is a translation of the same text. Do not add facts (products, specifications, timelines, fees, eligibility rules, certifications) that are not in those documents. Edit content in `src/data/*.ts`.
 
-## Project Structure
+## Stack
+
+Vite, React 19, TypeScript, Tailwind CSS 4, React Router, Framer Motion, Zustand (quote basket), React Hook Form + Zod, react-i18next (EN/FR), react-helmet-async. Fonts are self-hosted via Fontsource.
+
+## Structure
 
 ```text
-public/
-  assets/aistudio/          # Attached navy and white Shaldo logo PNGs
-  robots.txt
-  sitemap.xml
-src/
-  assets/logo/              # Navy and white Shaldo logo PNGs
-  components/
-    corporate/              # CompanySetupExplorer, PermitPathfinder, ProcessTimeline, ConsultationForm
-    healthcare/             # CertificationStrip, ColdChainStory, HealthcareSubNav, ProductCatalogue, RfqDrawer, TenderEnquiryForm
-    home/                   # SplitHero, IntentSwitcher, ValuesSection, TrustStrip
-    layout/                 # Header, Footer, LanguageToggle, SiteLayout, WhatsAppButton
-    ui/                     # ArcDivider, ErrorBoundary, LoadingScreen, SeoHead
-  data/                     # Typed bilingual client-editable content (site, home, products, permits, companyTypes, services, faq)
-  hooks/                    # useSectionTheme, useWhatsAppLink
-  i18n/                     # en.ts, fr.ts, index.ts
-  lib/                      # forms.ts (submitForm stub), permitLogic.ts, permitLogic.test.ts, capabilityStatement.ts
-  pages/                    # Lazy-loaded route pages + NotFoundPage
-  store/                    # useRfqStore, usePathfinderStore, useSectionStore
+public/assets/logo/     Navy and white logo (PNG)
+src/components/         corporate/, healthcare/, home/, layout/, ui/
+src/data/               site, home, healthcare, corporate, products (client-editable content)
+src/i18n/               en.ts, fr.ts
+src/lib/forms.ts        submitForm() stub: replace with a real API when available
+src/pages/              route pages
 ```
 
-## Getting Started
-
-### Prerequisites
-
-- Node.js 20+ (tested on Node 22)
-- npm
-
-### Install & Run Locally
+## Run
 
 ```bash
-npm install
-npm run dev
+bun install      # or: npm install
+bun run dev      # http://localhost:3000
+bun run build
+bun run typecheck
 ```
 
-The development server runs on `http://localhost:3000`.
+## To confirm with the client
 
-### Typecheck, Tests & Production Build
-
-```bash
-# TypeScript check
-npm run lint
-
-# Permit Pathfinder pure logic unit tests
-npx tsx --test src/lib/permitLogic.test.ts
-
-# Production build (outputs to dist/)
-npm run build
-```
-
-## Editing Content & Future Backend Wiring
-
-- **Business & Contact Data**: Update `src/data/site.ts` (email, phones, BRN, Highlands & Wooton addresses, office hours).
-- **Copy, Products, Permits & FAQs**: Edit the typed bilingual objects inside `src/data/*.ts` (`home.ts`, `products.ts`, `permits.ts`, `companyTypes.ts`, `services.ts`, `faq.ts`).
-- **Form API Integration**: Replace the `submitForm()` stub in `src/lib/forms.ts` with a `fetch()` POST request to your backend endpoint; the current stub validates client-side and generates prefilled `mailto:` and WhatsApp links.
+- Phone and address: the flyer lists **+230 5848 6884 / Highlands** (Phone/WhatsApp); the profile lists **+230 5821 6488 / Pinewood Garden, Wooton**. The site shows each under its division. WhatsApp uses +230 5848 6884.
+- Opening hours appear only in the profile and are shown site-wide.
+- `public/sitemap.xml` and `robots.txt` assume the domain `shaldoltd.com`.
+- Forms currently open a prefilled email or WhatsApp message; connect `submitForm()` to a backend when ready.
