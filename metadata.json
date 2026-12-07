@@ -1,0 +1,6 @@
+{
+  "name": "Shaldo Ltd",
+  "description": "Shaldo Ltd — Mauritius-based medical and healthcare distribution, corporate registration, statutory compliance, and immigration permit advisory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
