@@ -229,19 +229,6 @@ export function Header() {
                     {t(`nav.${item.key}`)}
                   </NavLink>
                 ))}
-                <NavLink
-                  to="/contact"
-                  onClick={() => setMobileOpen(false)}
-                  className={({ isActive }) =>
-                    `flex min-h-[44px] items-center rounded-md px-3 text-base font-semibold transition-colors ${
-                      isActive
-                        ? 'bg-surface-muted text-navy'
-                        : 'text-ink-muted hover:bg-surface-muted hover:text-ink'
-                    }`
-                  }
-                >
-                  {t('nav.contact')}
-                </NavLink>
               </nav>
             </div>
 
