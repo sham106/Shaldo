@@ -15,7 +15,6 @@ export default function HomePage() {
     name: SITE_CONFIG.companyName,
     description: t('routes.home.description'),
     email: SITE_CONFIG.email,
-    telephone: SITE_CONFIG.phones.map((p) => p.display),
     taxID: SITE_CONFIG.brn,
     address: SITE_CONFIG.addresses.map((addr) => ({
       '@type': 'PostalAddress',

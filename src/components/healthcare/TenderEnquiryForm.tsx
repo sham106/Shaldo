@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CheckCircle2, Mail, MessageCircle } from 'lucide-react';
+import { CheckCircle2, Mail } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { submitForm, type FormSubmissionResult } from '@/src/lib/forms';
 
@@ -100,8 +100,8 @@ export function TenderEnquiryForm() {
             </h3>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-muted">
               {isFr
-                ? 'Transmettez ce récapitulatif directement par e-mail (où vous pourrez joindre le cahier des charges) ou via WhatsApp.'
-                : 'Dispatch this summary via email (to attach full tender schedules) or directly via WhatsApp.'}
+                ? 'Transmettez ce récapitulatif directement par e-mail (où vous pourrez joindre le cahier des charges).'
+                : 'Dispatch this summary via email (to attach full tender schedules).'}
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <a
@@ -110,15 +110,6 @@ export function TenderEnquiryForm() {
               >
                 <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{isFr ? 'Envoyer par e-mail' : 'Send via Email'}</span>
-              </a>
-              <a
-                href={result.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-deep"
-              >
-                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{isFr ? 'Envoyer sur WhatsApp' : 'Send via WhatsApp'}</span>
               </a>
               <button
                 type="button"

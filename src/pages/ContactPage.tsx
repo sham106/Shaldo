@@ -9,8 +9,6 @@ import {
   ExternalLink,
   Mail,
   MapPin,
-  MessageCircle,
-  Phone,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SeoHead } from '@/src/components/ui/SeoHead';
@@ -84,7 +82,6 @@ export default function ContactPage() {
     '@type': 'LocalBusiness',
     name: SITE_CONFIG.companyName,
     email: SITE_CONFIG.email,
-    telephone: SITE_CONFIG.phones.map((p) => p.display),
     taxID: SITE_CONFIG.brn,
     address: SITE_CONFIG.addresses.map((addr) => ({
       '@type': 'PostalAddress',
@@ -114,8 +111,8 @@ export default function ContactPage() {
             </h1>
             <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
               {isFr
-                ? 'Shaldo Ltd — Corporate & Immigration : Highlands, Maurice. Santé : Pinewood Garden, Wooton.'
-                : 'Shaldo Ltd — Corporate & Immigration: Highlands, Mauritius. Healthcare: Pinewood Garden, Wooton.'}
+                ? 'Shaldo Ltd — Corporate & Immigration : Highlands, Maurice.'
+                : 'Shaldo Ltd — Corporate & Immigration: Highlands, Mauritius.'}
             </p>
           </div>
         </div>
@@ -152,37 +149,6 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <Phone
-                    className="mt-0.5 h-4 w-4 shrink-0 text-navy"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <dt className="text-xs font-semibold text-ink-muted">
-                      {isFr ? 'Téléphone & WhatsApp' : 'Telephone & WhatsApp'}
-                    </dt>
-                    <dd className="mt-0.5 space-y-1 tabular-nums">
-                      {SITE_CONFIG.phones.map((phone) => (
-                        <div key={phone.raw}>
-                          <span className="block text-sm text-ink-muted">
-                            {phone.division === 'corporate'
-                              ? 'Corporate & Immigration'
-                              : isFr
-                                ? 'Santé'
-                                : 'Healthcare'}
-                            {phone.whatsapp ? ' · WhatsApp' : ''}
-                          </span>
-                          <a
-                            href={`tel:+${phone.raw}`}
-                            className="font-semibold text-navy hover:underline"
-                          >
-                            {phone.display}
-                          </a>
-                        </div>
-                      ))}
-                    </dd>
-                  </div>
-                </div>
 
                 <div className="flex items-start gap-3">
                   <MapPin
@@ -198,11 +164,6 @@ export default function ContactPage() {
                         <span className="block text-sm">Corporate & Immigration</span>
                         {SITE_CONFIG.addresses[0].street},{' '}
                         {SITE_CONFIG.addresses[0].country}
-                      </p>
-                      <p>
-                        <span className="block text-sm">{isFr ? 'Santé' : 'Healthcare'}</span>
-                        {SITE_CONFIG.addresses[1].street},{' '}
-                        {SITE_CONFIG.addresses[1].country}
                       </p>
                     </dd>
                   </div>
@@ -273,20 +234,6 @@ export default function ContactPage() {
                       >
                         <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                         <span>{isFr ? 'Envoyer par e-mail' : 'Send via Email'}</span>
-                      </a>
-                      <a
-                        href={result.whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-gold px-5 py-2.5 text-sm font-semibold text-navy-deep transition-colors hover:bg-gold-hover"
-                      >
-                        <MessageCircle
-                          className="h-4 w-4 shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>
-                          {isFr ? 'Envoyer sur WhatsApp' : 'Send via WhatsApp'}
-                        </span>
                       </a>
                       <button
                         type="button"
@@ -360,7 +307,7 @@ export default function ContactPage() {
                       htmlFor="contact-phone"
                       className="block text-sm font-semibold text-ink"
                     >
-                      {isFr ? 'Téléphone / WhatsApp' : 'Phone / WhatsApp'}
+                      {isFr ? 'Téléphone' : 'Phone'}
                     </label>
                     <input
                       id="contact-phone"

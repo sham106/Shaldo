@@ -35,7 +35,7 @@ bun run typecheck
 
 ## To confirm with the client
 
-- Phone and address: the flyer lists **+230 5848 6884 / Highlands** (Phone/WhatsApp); the profile lists **+230 5821 6488 / Pinewood Garden, Wooton**. The site shows each under its division. WhatsApp uses +230 5848 6884.
+- Contact: email and the Highlands, Mauritius address only. No phone number, WhatsApp or Pinewood address is shown.
 - Opening hours appear only in the profile and are shown site-wide.
 - `public/sitemap.xml` and `robots.txt` assume the domain `shaldoltd.com`.
-- Forms currently open a prefilled email or WhatsApp message; connect `submitForm()` to a backend when ready.
+- Forms currently open a prefilled email; connect `submitForm()` to a backend when ready.

@@ -5,7 +5,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import {
   CheckCircle2,
   Mail,
-  MessageCircle,
   Minus,
   Plus,
   Trash2,
@@ -201,8 +200,8 @@ export function RfqDrawer() {
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                     {isFr
-                      ? 'Envoyez la liste complète par e-mail ou WhatsApp à notre service achats médicaux.'
-                      : 'Send your itemized schedule directly via email or WhatsApp to our healthcare supply desk.'}
+                      ? 'Envoyez la liste complète par e-mail à notre service achats médicaux.'
+                      : 'Send your itemized schedule directly via email to our healthcare supply desk.'}
                   </p>
 
                   <div className="mt-5 flex flex-wrap gap-3">
@@ -212,20 +211,6 @@ export function RfqDrawer() {
                     >
                       <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{isFr ? 'Envoyer par e-mail' : 'Send via Email'}</span>
-                    </a>
-                    <a
-                      href={submission.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-navy px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-deep"
-                    >
-                      <MessageCircle
-                        className="h-4 w-4 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>
-                        {isFr ? 'Envoyer sur WhatsApp' : 'Send via WhatsApp'}
-                      </span>
                     </a>
                   </div>
 
@@ -396,7 +381,7 @@ export function RfqDrawer() {
                       htmlFor="rfq-phone"
                       className="block text-xs font-semibold text-ink"
                     >
-                      {isFr ? 'Téléphone' : 'Phone / WhatsApp'}
+                      {isFr ? 'Téléphone' : 'Phone'}
                     </label>
                     <input
                       id="rfq-phone"

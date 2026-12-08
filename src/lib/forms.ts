@@ -16,20 +16,15 @@ export interface FormSubmissionResult {
   ok: boolean;
   referenceId: string;
   mailtoUrl: string;
-  whatsappUrl: string;
 }
 
 export function buildMailtoUrl(subject: string, body: string): string {
   return `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-export function buildWhatsAppUrl(message: string): string {
-  return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
-}
-
 /**
  * Future API integration point.
- * Currently validates client-side and returns prefilled mailto and WhatsApp links
+ * Currently validates client-side and returns prefilled mailto link
  * without transmitting data to a backend server.
  */
 export async function submitForm(
@@ -54,6 +49,5 @@ export async function submitForm(
     ok: true,
     referenceId,
     mailtoUrl: buildMailtoUrl(payload.subject, formattedBody),
-    whatsappUrl: buildWhatsAppUrl(`${payload.subject}\n\n${formattedBody}`),
   };
 }

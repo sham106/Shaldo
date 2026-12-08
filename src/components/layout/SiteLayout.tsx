@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Header } from './Header';
 import { Footer } from './Footer';
-import { WhatsAppButton } from './WhatsAppButton';
 
 interface SiteLayoutProps {
   children: ReactNode;
@@ -27,7 +26,6 @@ export function SiteLayout({ children }: SiteLayoutProps) {
       </main>
 
       <Footer />
-      <WhatsAppButton />
     </div>
   );
 }

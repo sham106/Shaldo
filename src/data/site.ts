@@ -11,20 +11,8 @@ export const SITE_CONFIG = {
   brn: 'C24215048',
   jurisdiction: 'Republic of Mauritius',
   email: 'operations@shaldoltd.com',
-  /**
-   * Contact details come from two documents:
-   * - Corporate & Immigration flyer: +230 5848 6884 (Phone / WhatsApp), Highlands, Mauritius
-   * - Company Profile (healthcare): +230 5821 6488, Pinewood Garden, Wooton
-   * The documents do not say these are two offices; they are shown per division.
-   */
-  phones: [
-    { division: 'corporate', display: '+230 5848 6884', raw: '23058486884', whatsapp: true },
-    { division: 'healthcare', display: '+230 5821 6488', raw: '23058216488', whatsapp: false },
-  ],
-  whatsappNumber: '23058486884',
   addresses: [
     { division: 'corporate', street: 'Highlands', country: 'Mauritius' },
-    { division: 'healthcare', street: 'Pinewood Garden, Wooton', country: 'Mauritius' },
   ],
   hours: {
     weekdays: 'Mon–Fri: 8:30 AM – 4:30 PM',

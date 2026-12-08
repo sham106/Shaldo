@@ -37,18 +37,6 @@ export const en = {
     hoursLabel: 'Office Hours',
     rights: 'All rights reserved.',
   },
-  whatsapp: {
-    ariaLabel: 'Message Shaldo Ltd on WhatsApp',
-    buttonLabel: 'WhatsApp',
-    messages: {
-      neutral:
-        'Hello Shaldo Ltd, I would like to enquire about your Healthcare Supply or Corporate & Immigration services in Mauritius.',
-      healthcare:
-        'Hello Shaldo Healthcare team, I would like to discuss medical supply procurement or request a B2B quote.',
-      corporate:
-        'Hello Shaldo Corporate & Immigration team, I would like to book a consultation regarding company setup or Mauritius permits.',
-    },
-  },
   routes: {
     home: {
       title: 'Shaldo Ltd — Healthcare Supply and Corporate & Immigration Services, Mauritius',
@@ -109,7 +97,7 @@ export const en = {
     contact: {
       title: 'Contact Shaldo Ltd',
       description:
-        'Contact Shaldo Ltd by email, telephone, or WhatsApp.',
+        'Contact Shaldo Ltd by email.',
       kicker: 'Contact Us',
       heading: 'Contact Us',
     },

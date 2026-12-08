@@ -95,36 +95,9 @@ export function Footer() {
                   {SITE_CONFIG.email}
                 </a>
               </p>
-              {SITE_CONFIG.phones.map((phone) => {
-                const address = SITE_CONFIG.addresses.find(
-                  (a) => a.division === phone.division
-                );
-                const label =
-                  phone.division === 'corporate'
-                    ? isFrench
-                      ? 'Corporate & Immigration'
-                      : 'Corporate & Immigration'
-                    : isFrench
-                      ? 'Santé'
-                      : 'Healthcare';
-                return (
-                  <p key={phone.raw} className="pt-2 leading-relaxed">
-                    <span className="block text-sm font-semibold text-white">
-                      {label}
-                    </span>
-                    <a
-                      href={`tel:+${phone.raw}`}
-                      className="tabular-nums transition-colors hover:text-white"
-                    >
-                      {phone.display}
-                    </a>
-                    <br />
-                    <span className="text-white/75">
-                      {address?.street}, {address?.country}
-                    </span>
-                  </p>
-                );
-              })}
+              <p className="pt-2 leading-relaxed text-white/75">
+                {SITE_CONFIG.addresses[0].street}, {SITE_CONFIG.addresses[0].country}
+              </p>
               <p className="pt-3 text-sm leading-relaxed text-white/75 tabular-nums">
                 {t('footer.hoursLabel')}:{' '}
                 {isFrench ? SITE_CONFIG.hours.weekdaysFr : SITE_CONFIG.hours.weekdays}{' '}

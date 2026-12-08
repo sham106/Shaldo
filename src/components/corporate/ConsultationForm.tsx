@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CheckCircle2, Mail, MessageCircle } from 'lucide-react';
+import { CheckCircle2, Mail } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { submitForm, type FormSubmissionResult } from '@/src/lib/forms';
 
@@ -114,15 +114,6 @@ export function ConsultationForm({
                 <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{isFr ? 'Envoyer par e-mail' : 'Send via Email'}</span>
               </a>
-              <a
-                href={result.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-deep"
-              >
-                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{isFr ? 'Envoyer sur WhatsApp' : 'Send via WhatsApp'}</span>
-              </a>
               <button
                 type="button"
                 onClick={() => {
@@ -196,7 +187,7 @@ export function ConsultationForm({
             htmlFor="consult-phone"
             className="block text-sm font-semibold text-ink"
           >
-            {isFr ? 'Téléphone / WhatsApp' : 'Phone / WhatsApp'}
+            {isFr ? 'Téléphone' : 'Phone'}
           </label>
           <input
             id="consult-phone"
@@ -284,8 +275,8 @@ export function ConsultationForm({
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-ink-muted">
           {isFr
-            ? 'Votre demande sera envoyée par e-mail ou WhatsApp.'
-            : 'Your request will be sent by email or WhatsApp.'}
+            ? 'Votre demande sera envoyée par e-mail.'
+            : 'Your request will be sent by email.'}
         </p>
         <button
           type="submit"

@@ -37,18 +37,6 @@ export const fr = {
     hoursLabel: 'Horaires',
     rights: 'Tous droits réservés.',
   },
-  whatsapp: {
-    ariaLabel: 'Contacter Shaldo Ltd sur WhatsApp',
-    buttonLabel: 'WhatsApp',
-    messages: {
-      neutral:
-        'Bonjour Shaldo Ltd, je souhaite me renseigner sur vos services Santé ou Entreprise & Immigration à Maurice.',
-      healthcare:
-        'Bonjour l’équipe Shaldo Santé, je souhaite échanger sur l’approvisionnement médical ou demander un devis B2B.',
-      corporate:
-        'Bonjour l’équipe Shaldo Entreprise & Immigration, je souhaite planifier une consultation pour une société ou un permis à Maurice.',
-    },
-  },
   routes: {
     home: {
       title: 'Shaldo Ltd — Approvisionnement santé et services Corporate & Immigration, Maurice',
@@ -109,7 +97,7 @@ export const fr = {
     contact: {
       title: 'Contacter Shaldo Ltd',
       description:
-        'Contactez Shaldo Ltd par e-mail, téléphone ou WhatsApp.',
+        'Contactez Shaldo Ltd par e-mail.',
       kicker: 'Nous contacter',
       heading: 'Nous contacter',
     },

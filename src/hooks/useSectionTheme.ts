@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { resolveDivisionFromPath } from './useWhatsAppLink';
+import { resolveDivisionFromPath } from './resolveDivision';
 import { useSectionStore } from '@/src/store/useSectionStore';
 import type { DivisionTheme } from '@/src/data/site';
 
